@@ -17,6 +17,7 @@
   ],
   "skills": [
     "./skills/official/distill-my-life",
+    "./skills/official/local-model-selection",
     "./skills/official/luci",
     "./skills/official/luci-profile",
     "./skills/official/summarize-meeting"
