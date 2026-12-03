@@ -98,6 +98,7 @@ run and never write to it.
 | [`/luci:distill-my-life`](./skills/official/distill-my-life/SKILL.md) | Distill each day's raw activity into an objective daily report under `~/.Life/reflections/daily/`. Creates `~/.Life` if it is missing, and writes new entities under `~/.Life/entities/`. |
 | [`/luci:summarize-meeting`](./skills/official/summarize-meeting/SKILL.md) | Write one meeting into `~/.Life/reflections/meetings/`, with the people, organizations, and projects it touched. |
 | [`/luci:luci-profile`](./skills/official/luci-profile/SKILL.md) | Write or rewrite `~/.Life/profile.md`, the user's Luci profile, from their daily reports, meeting write-ups and entities. |
+| [`/luci:local-model-selection`](./skills/official/local-model-selection/SKILL.md) | Pick, install and connect a local AI model for the Luci app: Foundry Local (built into Luci), Ollama or LM Studio, with a model sized to this computer's memory. |
 
 ## License
 
