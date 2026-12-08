@@ -1,17 +1,14 @@
-<!-- TODO: banner / logo -->
-
 # Luci Skills
 
-<!-- TODO: one-line pitch -->
+Official and community-reviewed agent skills for **[LUCI](https://luci.memories.ai)** — a local-first desktop memory app for **Apple Silicon macOS** and **standard Windows 10/11** (no Copilot+ NPU required) that captures your screen history and bot-free meeting transcripts on your machine and exposes that context to your AI coding agents.
 
-<!-- TODO: positioning — what these skills are for, why they exist, what makes them
-     different. Matt's version is 3 short paragraphs + a newsletter CTA. -->
+- **Works across your agents:** Claude Code, Cursor, Codex, OpenCode, GitHub Copilot CLI, Kiro, and auto-discovered ACP agents (Gemini CLI, Goose, Qwen Code, etc.).
+- **Local-first & flexible:** Capture, understanding, and storage run on your machine by default; pair with local models (**Foundry Local**, **Ollama**, **LM Studio**) for on-device Q&A and note-writing, or connect your preferred cloud coding agent with per-agent permission controls.
+- **Pricing transparency:** Local recording, transcription, timeline, and personal search are free (with 5 free agent days); LUCI Pro starts at **$8/mo** billed yearly ($10/mo monthly) or **$149 Lifetime** — see [luci.memories.ai](https://luci.memories.ai).
 
 ## Installation
 
-<!-- TODO (optional): one sentence framing the two paths — plugin = managed read-only
-     bundle that updates when we ship; npx skills = editable copies you own. Warn
-     against installing both. -->
+Choose **one** method below (avoid installing both the plugin bundle and `npx skills` copies at the same time):
 
 <details open>
 <summary><strong>Claude Code</strong></summary>
@@ -99,6 +96,18 @@ run and never write to it.
 | [`/luci:summarize-meeting`](./skills/official/summarize-meeting/SKILL.md) | Write one meeting into `~/.Life/reflections/meetings/`, with the people, organizations, and projects it touched. |
 | [`/luci:luci-profile`](./skills/official/luci-profile/SKILL.md) | Write or rewrite `~/.Life/profile.md`, the user's Luci profile, from their daily reports, meeting write-ups and entities. |
 | [`/luci:local-model-selection`](./skills/official/local-model-selection/SKILL.md) | Pick, install and connect a local AI model for the Luci app: Foundry Local (built into Luci), Ollama or LM Studio, with a model sized to this computer's memory. |
+| [`/luci:luci-setup`](./skills/official/luci-setup/SKILL.md) | Connect this agent to the Luci app: find Luci's CLI, install the `luci` skill where this agent reads skills, and check that it answers. |
+| [`/luci:build-in-public-post`](./skills/official/build-in-public-post/SKILL.md) | Draft a short social post (X, LinkedIn, Jike, Xiaohongshu) about what you built or shipped today from Luci screen history, and pick a safe screenshot to go with it. |
+| [`/luci:daily-standup`](./skills/official/daily-standup/SKILL.md) | Draft your standup (yesterday, today, blockers) from what you actually did, using Luci screen history, Life notes and to-dos. |
+| [`/luci:meeting-follow-up`](./skills/official/meeting-follow-up/SKILL.md) | After a call, draft the follow-up message (thanks, decisions, owners, dates) from the Luci transcript and what was on screen, and suggest your own action items as to-dos. |
+| [`/luci:pick-up-where-i-left-off`](./skills/official/pick-up-where-i-left-off/SKILL.md) | Rebuild what you were in the middle of on a project (or across the week) from Luci screen history, then continue the task with that context. |
+| [`/luci:pr-write-up`](./skills/official/pr-write-up/SKILL.md) | Write a pull request title and description from the branch diff plus your Luci screen history of the session that produced it — the why, what was tried, and how it was tested. |
+| [`/luci:pre-meeting-brief`](./skills/official/pre-meeting-brief/SKILL.md) | Before a call, put everything your history knows about a person, company or topic on one page — past meetings, recent messages, open promises on both sides, and what to ask. |
+| [`/luci:reading-notes`](./skills/official/reading-notes/SKILL.md) | Turn what you read on a topic (web pages, docs, papers, threads) over a time range into structured notes with a source for every point, from Luci screen history. |
+| [`/luci:time-audit`](./skills/official/time-audit/SKILL.md) | Break down where your time went over a day, week or month — by project and by kind of work — from Luci daily reports and screen history, as a table and an optional chart. |
+| [`/luci:timesheet`](./skills/official/timesheet/SKILL.md) | Build a per-client or per-project timesheet (date, project, hours, what was done) for a period from Luci daily reports and screen history. |
+| [`/luci:weekly-review`](./skills/official/weekly-review/SKILL.md) | Fold a week of Luci daily reports and meeting write-ups into one review (what shipped, where time went, what is still open, next week) under `~/.Life/reflections/weekly/`. |
+| [`/luci:what-did-i-promise`](./skills/official/what-did-i-promise/SKILL.md) | Find commitments you made to other people in calls, chats and email over a time range, grouped by person, with whether each looks done. |
 
 ## License
 
