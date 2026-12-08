@@ -78,7 +78,7 @@ function parseSkillFile(text) {
     }
     meta[key] = value;
   }
-  return { meta, body: match[2].trim() };
+  return { meta, body: match[2].replace(/\r\n/g, "\n").trim() };
 }
 
 /** "daily-focus-planner" → "Daily Focus Planner" */
