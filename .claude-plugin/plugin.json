@@ -16,10 +16,22 @@
     "cursor"
   ],
   "skills": [
+    "./skills/official/build-in-public-post",
+    "./skills/official/daily-standup",
     "./skills/official/distill-my-life",
     "./skills/official/local-model-selection",
     "./skills/official/luci",
     "./skills/official/luci-profile",
-    "./skills/official/summarize-meeting"
+    "./skills/official/luci-setup",
+    "./skills/official/meeting-follow-up",
+    "./skills/official/pick-up-where-i-left-off",
+    "./skills/official/pr-write-up",
+    "./skills/official/pre-meeting-brief",
+    "./skills/official/reading-notes",
+    "./skills/official/summarize-meeting",
+    "./skills/official/time-audit",
+    "./skills/official/timesheet",
+    "./skills/official/weekly-review",
+    "./skills/official/what-did-i-promise"
   ]
 }
