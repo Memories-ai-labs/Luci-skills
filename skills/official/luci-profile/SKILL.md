@@ -5,7 +5,7 @@ category: memory
 description: Write or rewrite ~/.Life/profile.md, the user's Luci profile, from their daily reports, meeting write-ups and entities. Use when a distill run says the profile is due, or when the user asks to write, refresh or redo their Luci profile.
 ---
 
-<!-- luci-skill-version: 1.0.0 -->
+<!-- luci-skill-version: 1.1.0 -->
 
 # Luci profile
 
@@ -62,6 +62,7 @@ days: <number of daily files you read>
 hours: <recorded hours across them, one decimal>
 make: <0-100: share of working time spent making things (code, writing, design) rather than meeting, chatting, or reviewing>
 switch: <0-100: how often focus switches between apps and tasks; 0 = long deep blocks, 100 = constant switching>
+agents: <0-100: how much of their working back-and-forth is with AI agents (prompting, steering and reviewing coding agents, chat assistants) rather than with people (meetings, calls, chats, email); 0 = all people, 100 = all agents>
 peak_hour: <0-23: local hour that starts the most productive window>
 headline: >
   <one sentence about what they do and how, under 30 words>
@@ -112,3 +113,9 @@ Weekly rewrite only, at the end:
   the daily files' blocks.
 - In each Not sure line the first answer means your guess is right and the
   second means it is wrong.
+- Every frontmatter key above is required, as a plain value. `make`, `switch`,
+  `agents` and `peak_hour` are estimates by design: give your best whole
+  number from the daily files even when the evidence is thin, and say how thin
+  in Summary or How you work instead. Never leave one out or put comments in
+  the frontmatter — Luci cannot read a profile with a key missing, and the
+  user sees no profile at all.

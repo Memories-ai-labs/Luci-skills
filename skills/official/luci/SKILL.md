@@ -46,6 +46,11 @@ Luci; every other command starts Luci in the background when it is not
 running and waits up to 20 seconds for it. So the first real query is the
 preflight. Give it one attempt with the range the question needs.
 
+The CLI talks to the Luci app on this computer over localhost. If your shell
+runs commands in a sandbox that blocks network access (Codex's
+`workspace-write`, for one), run every `<CLI>` command with escalated
+permissions from the start rather than waiting for it to fail.
+
 The CLI reports every failure on stderr in one plain English line and a
 fixed exit code. Read both:
 
@@ -54,6 +59,8 @@ fixed exit code. Read both:
 | 0 | success (an empty result is still success) | answer from the result |
 | 3 | bad arguments (your command was wrong) | fix the command from `--help` and rerun; never show this to the user |
 | 2, stderr says "didn't respond in time" | Luci is busy | rerun once with a smaller `--tr` or `--limit`; if it fails again, stop |
+| 2, stderr says "blocked the connection" | your own sandbox forbids localhost; Luci is fine | rerun the same command outside the sandbox (request escalated permissions / approval); if you cannot, stop |
+| 1, output is only "Access is denied." or says the program is not recognized (Windows) | your own sandbox cannot start the CLI at all; Luci is fine, and allowing network access does not help | rerun outside the sandbox as above; if you cannot, stop and tell the user their agent's sandbox blocked Luci's CLI |
 | 2, any other message | Luci is not installed, not running, could not start, or rejected the token | stop |
 | 1 | Luci ran but the query failed | stop |
 

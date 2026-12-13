@@ -5,7 +5,7 @@ category: memory
 description: Distill each day's raw activity into a daily report. Ensures ~/.Life exists, pulls the day's activity via Luci, writes an objective report under ~/.Life/reflections/daily/, and writes new entities under ~/.Life/entities/. Use when the user says "distill", "distill my life", "catch up on daily reports", "summarize the last few days", or first needs the life folders created.
 ---
 
-<!-- luci-skill-version: 1.3.0 -->
+<!-- luci-skill-version: 1.4.0 -->
 
 # Distill — daily distillation
 
@@ -31,6 +31,7 @@ Create `~/.Life` if it does not exist. Then ensure this layout:
     orgs/                     # organizations
     projects/                 # projects
     tools/                    # software tools
+  todos/                      # per-project to-do lists (<slug>.md)
 ```
 
 Create any missing directory. Do not ask first. Do not delete or move
@@ -226,6 +227,27 @@ Existing file:
 - If today's date is not already a `- YYYY-MM-DD:` bullet, append one.
 - Never edit existing bullets. Never rewrite prose into a summary.
 
+## Step 3.5: suggest to-dos
+
+The user keeps one to-do list per project in `~/.Life/todos/<slug>.md`. The
+`luci-todos` skill owns the file shape and the rules; follow it. If you don't
+have that skill, install it from https://github.com/Memories-ai-labs/Luci-skills
+first.
+
+For each project that appeared in a day you wrote in Step 2, read its to-do
+file, then compare it with that day's evidence:
+
+- An open loop the list does not cover yet (something the user said they
+  would do, promised someone, or started and left unfinished) becomes a
+  suggestion under `## Suggested by Luci`, with a source comment pointing at
+  that day's report.
+- A to-do the evidence shows the user finishing stays as it is. Ticking is
+  the user's call; the daily report already records what happened.
+
+Write suggestions only when a project has an open loop. A project with no
+to-do file gets one only when it has a suggestion. Nothing in the user's own
+section changes.
+
 ## Step 4: first-time notification
 
 Only when `~/.Life/reflections/daily/` had **no** `YYYY-MM-DD.md` files
@@ -273,7 +295,7 @@ profile, `~/.Life/profile.md`, is due:
   it says and skip the rest of this step.
 - Otherwise it is due when either:
   - `~/.Life/profile.md` does not exist and `~/.Life/reflections/daily/`
-    holds at least 3 daily files, or
+    holds at least one daily file, or
   - it exists and its frontmatter `updated:` date is more than 7 days before
     today.
 
@@ -291,6 +313,7 @@ first. When it is not due, write nothing.
 - If a Luci command failed: the date it failed on, the CLI's message
   verbatim, and that no later day was processed.
 - Which entity files were written or appended (if any).
+- Which to-do files got suggestions in Step 3.5, and how many each.
 - Whether `~/.Life/RULES.md` was found and applied.
 - Whether the Step 4 first-time notification was sent.
 - Whether Step 5 wrote the profile (first or weekly), or why it was not due.
