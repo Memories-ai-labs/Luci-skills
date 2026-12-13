@@ -23,6 +23,7 @@
     "./skills/official/luci",
     "./skills/official/luci-profile",
     "./skills/official/luci-setup",
+    "./skills/official/luci-todos",
     "./skills/official/meeting-follow-up",
     "./skills/official/pick-up-where-i-left-off",
     "./skills/official/pr-write-up",
