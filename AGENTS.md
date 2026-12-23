@@ -1,14 +1,15 @@
 # Luci Skills — agent instructions
 
 Official and community-reviewed agent skills for Luci. The Luci app ships
-`index.json`; Claude Code installs via `.claude-plugin/`.
+`index.json`; Claude Code installs via `.claude-plugin/`, Codex via
+`.codex-plugin/` (it reads the marketplace from `.claude-plugin/` too).
 
 Same content as `CLAUDE.md`. Edit both when this changes.
 
 ## Catalog
 
-`index.json` and `.claude-plugin/plugin.json` are generated. After any change
-under `skills/`:
+`index.json`, `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` are
+generated. After any change under `skills/`:
 
 1. Commit the skill files.
 2. Run `node scripts/build-index.mjs` (same as `npm run build`).

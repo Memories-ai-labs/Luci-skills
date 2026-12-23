@@ -4,7 +4,7 @@ Official and community-reviewed agent skills for **[LUCI](https://luci.memories.
 
 - **Works across your agents:** Claude Code, Cursor, Codex, OpenCode, GitHub Copilot CLI, Kiro, and auto-discovered ACP agents (Gemini CLI, Goose, Qwen Code, etc.).
 - **Local-first & flexible:** Capture, understanding, and storage run on your machine by default; pair with local models (**Foundry Local**, **Ollama**, **LM Studio**) for on-device Q&A and note-writing, or connect your preferred cloud coding agent with per-agent permission controls.
-- **Pricing transparency:** Local recording, transcription, timeline, and personal search are free (with 5 free agent days); LUCI Pro starts at **$8/mo** billed yearly ($10/mo monthly) or **$149 Lifetime** — see [luci.memories.ai](https://luci.memories.ai).
+- **Pricing transparency:** Local recording, transcription, timeline, and personal search are free. Agent access to your history needs LUCI Pro, and new accounts get a 5-day free Pro welcome gift with no card required. LUCI Pro starts at **$8/mo** billed yearly ($10/mo monthly) or **$149 Lifetime** — see [luci.memories.ai](https://luci.memories.ai).
 
 ## Installation
 
@@ -29,7 +29,19 @@ Or, from inside a session:
 </details>
 
 <details>
-<summary><strong>Codex, and other agents</strong></summary>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add Memories-ai-labs/Luci-skills
+codex plugin add luci-skills@luci
+```
+
+Codex lists the skills under `luci-skills:`, for example `luci-skills:distill-my-life`.
+
+</details>
+
+<details>
+<summary><strong>Cursor, and other agents</strong></summary>
 
 ```bash
 npx skills add Memories-ai-labs/Luci-skills
