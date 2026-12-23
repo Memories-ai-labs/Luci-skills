@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate two files from every `skills/**\/SKILL.md` in this repo:
+ * Generate three files from every `skills/**\/SKILL.md` in this repo:
  *
  *   • `.claude-plugin/plugin.json` — the plugin manifest Claude Code reads when
  *     installing. Its `skills` array must list every skill directory, so it is
@@ -9,6 +9,12 @@
  *     `version` is omitted on purpose — git-sourced plugins then use the commit
  *     SHA as the version, so every push is update-detectable without a bump.
  *
+ *   • `.codex-plugin/plugin.json` — the manifest Codex reads. Its `name` has
+ *     to equal the marketplace entry's name (INSTALL_NAME, not PLUGIN), or
+ *     `codex plugin add` refuses to install. `version` comes from package.json.
+ *     `skills` is the folder, which Codex searches recursively, so it needs no
+ *     list.
+ *
  *   • `index.json` — the machine-readable catalog. The Luci desktop app pulls it
  *     (via its own `pnpm skills:sync`) and ships the result inside its bundle,
  *     so browsing the in-app market needs no network.
@@ -16,10 +22,10 @@
  * Regenerate and commit both in the same commit as any skill change — CI fails
  * otherwise.
  *
- *   node scripts/build-index.mjs          # write both files
+ *   node scripts/build-index.mjs          # write all three files
  *   node scripts/build-index.mjs --check  # verify they are up to date (CI)
  */
-import { readdir, readFile, writeFile, stat } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile, stat } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -31,6 +37,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
 const INDEX_PATH = path.join(ROOT, "index.json");
 const MANIFEST_PATH = path.join(ROOT, ".claude-plugin", "plugin.json");
+const CODEX_MANIFEST_PATH = path.join(ROOT, ".codex-plugin", "plugin.json");
 const PACKAGE_PATH = path.join(ROOT, "package.json");
 
 const REPO = "Memories-ai-labs/Luci-skills";
@@ -237,24 +244,54 @@ const manifest = {
 const nextManifest = `${JSON.stringify(manifest, null, 2)}\n`;
 const previousManifest = await readFile(MANIFEST_PATH, "utf8").catch(() => null);
 
+// --- .codex-plugin/plugin.json --------------------------------------------
+const codexManifest = {
+  name: INSTALL_NAME,
+  version: pkg.version,
+  description: pkg.description,
+  author: manifest.author,
+  homepage: manifest.homepage,
+  repository: manifest.repository,
+  license: pkg.license,
+  keywords: pkg.keywords,
+  skills: "./skills/",
+  interface: {
+    displayName: "Luci Skills",
+    shortDescription: "Search your Luci screen and meeting history, and write reports from it.",
+    longDescription:
+      "Skills that search the screen and meeting history recorded by the LUCI desktop app, and write daily reports, meeting notes, standups and to-dos from it. Needs the LUCI app for macOS or Windows.",
+    developerName: "Memories.ai",
+    category: "Productivity",
+    capabilities: ["Read", "Write"],
+    websiteURL: "https://luci.memories.ai",
+    privacyPolicyURL: "https://luci.memories.ai/privacy-policy",
+    termsOfServiceURL: "https://luci.memories.ai/terms-of-service",
+  },
+};
+const nextCodexManifest = `${JSON.stringify(codexManifest, null, 2)}\n`;
+const previousCodexManifest = await readFile(CODEX_MANIFEST_PATH, "utf8").catch(() => null);
+
 const stale = [
   ...(previous !== next ? ["index.json"] : []),
   ...(previousManifest !== nextManifest ? [".claude-plugin/plugin.json"] : []),
+  ...(previousCodexManifest !== nextCodexManifest ? [".codex-plugin/plugin.json"] : []),
 ];
 
 if (process.argv.includes("--check")) {
   if (stale.length > 0) {
     console.error(
-      `${stale.join(" and ")} out of date — run \`node scripts/build-index.mjs\` and commit the result.`,
+      `${stale.join(", ")} out of date — run \`node scripts/build-index.mjs\` and commit the result.`,
     );
     process.exit(1);
   }
-  console.log(`index.json and plugin.json are up to date (${skills.length} skills).`);
+  console.log(`index.json and both plugin.json files are up to date (${skills.length} skills).`);
 } else {
   await writeFile(INDEX_PATH, next, "utf8");
   await writeFile(MANIFEST_PATH, nextManifest, "utf8");
+  await mkdir(path.dirname(CODEX_MANIFEST_PATH), { recursive: true });
+  await writeFile(CODEX_MANIFEST_PATH, nextCodexManifest, "utf8");
   const official = skills.filter((skill) => skill.official).length;
   console.log(
-    `wrote index.json + .claude-plugin/plugin.json — ${skills.length} skills (${official} official, ${skills.length - official} community)`,
+    `wrote index.json + .claude-plugin/plugin.json + .codex-plugin/plugin.json — ${skills.length} skills (${official} official, ${skills.length - official} community)`,
   );
 }

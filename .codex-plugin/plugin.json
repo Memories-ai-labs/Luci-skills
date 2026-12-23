@@ -1,0 +1,34 @@
+{
+  "name": "luci-skills",
+  "version": "0.1.0",
+  "description": "Official and community-reviewed agent skills for Luci.",
+  "author": {
+    "name": "Luci",
+    "url": "https://github.com/Memories-ai-labs/Luci-skills"
+  },
+  "homepage": "https://github.com/Memories-ai-labs/Luci-skills",
+  "repository": "https://github.com/Memories-ai-labs/Luci-skills",
+  "license": "MIT",
+  "keywords": [
+    "luci",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Luci Skills",
+    "shortDescription": "Search your Luci screen and meeting history, and write reports from it.",
+    "longDescription": "Skills that search the screen and meeting history recorded by the LUCI desktop app, and write daily reports, meeting notes, standups and to-dos from it. Needs the LUCI app for macOS or Windows.",
+    "developerName": "Memories.ai",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://luci.memories.ai",
+    "privacyPolicyURL": "https://luci.memories.ai/privacy-policy",
+    "termsOfServiceURL": "https://luci.memories.ai/terms-of-service"
+  }
+}
